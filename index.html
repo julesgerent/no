@@ -23,13 +23,12 @@
     </div>
   </div>
 
-    <script>
+  <script>
     const ua = navigator.userAgent;
     const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     const isThirdPartyBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|GSA|DuckDuckGo|Brave|Ecosia|Qwant|Vivaldi|Instagram|FBAN|FBAV|BytedanceWebview|Snapchat|WhatsApp|LinkedInApp/i.test(ua);
-    const isInAppSafariView = location.protocol === 'https:' && !('PushManager' in window);
-    const isSafari = isIOS && /Safari/i.test(ua) && !isThirdPartyBrowser && !isInAppSafariView;
+    const isSafari = isIOS && /Safari/i.test(ua) && !isThirdPartyBrowser;
 
     const promptEl = document.getElementById('install-prompt');
     const titleEl = document.getElementById('prompt-title');

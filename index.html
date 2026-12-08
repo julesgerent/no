@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>No.</title>
+  <link rel="icon" type="image/png" href="icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -22,11 +23,13 @@
     </div>
   </div>
 
-  <script>
+    <script>
     const ua = navigator.userAgent;
     const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    const isSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|Brave|Instagram|FBAN|FBAV|BytedanceWebview|Snapchat/i.test(ua);
+    const isThirdPartyBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|GSA|DuckDuckGo|Brave|Ecosia|Qwant|Vivaldi|Instagram|FBAN|FBAV|BytedanceWebview|Snapchat|WhatsApp|LinkedInApp/i.test(ua);
+    const isInAppSafariView = location.protocol === 'https:' && !('PushManager' in window);
+    const isSafari = isIOS && /Safari/i.test(ua) && !isThirdPartyBrowser && !isInAppSafariView;
 
     const promptEl = document.getElementById('install-prompt');
     const titleEl = document.getElementById('prompt-title');

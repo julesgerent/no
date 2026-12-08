@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>No.</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="No." />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <div id="install-prompt" class="hidden">
+    <div class="card">
+      <img src="./icon.png" alt="No." class="app-icon" />
+      <h1 id="prompt-title"></h1>
+      <p id="prompt-text"></p>
+    </div>
+  </div>
+
+  <script>
+    const ua = navigator.userAgent;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|Brave|Instagram|FBAN|FBAV|BytedanceWebview|Snapchat/i.test(ua);
+
+    const promptEl = document.getElementById('install-prompt');
+    const titleEl = document.getElementById('prompt-title');
+    const textEl = document.getElementById('prompt-text');
+
+    if (!isStandalone) {
+      promptEl.classList.remove('hidden');
+
+      if (!isSafari) {
+        titleEl.textContent = "Ouvrir la page dans Safari";
+        textEl.innerHTML = "Pour installer l’application sur iPhone, ouvrir ce lien dans <strong>Safari</strong>.";
+      } else {
+        titleEl.textContent = "Installer l’application";
+        textEl.innerHTML = "Appuyer sur le bouton <strong>Partager</strong> en bas de l'écran, puis sélectionner <strong>« Sur l’écran d’accueil »</strong>.";
+      }
+    }
+  </script>
+</body>
+</html>
